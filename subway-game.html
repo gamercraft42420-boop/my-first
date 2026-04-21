@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subway Surfers Mini-Game</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+        #gameCanvas {
+            background: #ddd;
+            display: block;
+            margin: 0 auto;
+            border: 1px solid #000;
+        }
+        .score {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="score">Score: <span id="score">0</span></div>
+    <canvas id="gameCanvas" width="400" height="600"></canvas>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        let score = 0;
+        let playerX = canvas.width / 2;
+        let playerY = canvas.height - 30;
+        const playerWidth = 30;
+        const playerHeight = 30;
+
+        function drawPlayer() {
+            ctx.fillStyle = '#00f';
+            ctx.fillRect(playerX, playerY, playerWidth, playerHeight);
+        }
+
+        function updateScore() {
+            score++;
+            document.getElementById('score').innerText = score;
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft' && playerX > 0) {
+                playerX -= 30;
+            } else if (event.key === 'ArrowRight' && playerX < canvas.width - playerWidth) {
+                playerX += 30;
+            }
+        });
+
+        function gameLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawPlayer();
+            updateScore();
+            requestAnimationFrame(gameLoop);
+        }
+
+        gameLoop();
+    </script>
+</body>
+</html>
